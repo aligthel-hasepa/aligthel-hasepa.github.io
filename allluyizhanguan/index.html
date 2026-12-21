@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>all陆驿站观影_陆驿站主题观影空间_影迷交流与排片指南</title>
+<meta name="description" content="all陆驿站观影聚焦陆驿站主题观影空间，提供排片资讯、观影体验、影迷交流与到店指南，打造舒适沉浸的陆驿站观影生活方式。">
+<meta name="keywords" content="all陆驿站观影,陆驿站观影,陆驿站主题观影,观影空间,影迷排片">
+<meta property="og:title" content="all陆驿站观影_陆驿站主题观影空间_影迷交流与排片指南">
+<meta property="og:description" content="陆驿站主题观影空间，排片资讯、空间体验、影迷交流与到店指南一站了解。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "all陆驿站观影",
+  "alternateName": "陆驿站观影空间",
+  "description": "以陆驿站为主题的观影空间与影迷交流社区，提供排片信息、观影体验与到店服务。",
+  "url": "https://example.com/all-luyizhan-guanying",
+  "slogan": "把一场电影，变成一次停靠",
+  "areaServed": "中国大陆",
+  "sameAs": ["https://example.com/weibo", "https://example.com/douyin"]
+}
+</script>
+<style>
+:root{
+  --brand:#2a4d8f;
+  --brand-2:#3f74c9;
+  --brand-3:#6f9de8;
+  --accent:#c9622b;
+  --accent-soft:#f6e2d5;
+  --ink:#16202b;
+  --ink-2:#3d4b5c;
+  --ink-3:#6b7a8c;
+  --line:#dde5ee;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,32,43,.08);
+  --shadow-hover:0 18px 40px rgba(42,77,143,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{color:var(--accent);}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.3;letter-spacing:.01em;}
+h1{font-size:clamp(1.7rem,4.2vw,2.9rem);}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);}
+p{margin:0 0 1em;}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 1.15rem;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999;}
+.skip:focus{left:.5rem;top:.5rem;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:64px;}
+.logo{
+  font-weight:800;font-size:1.16rem;letter-spacing:.02em;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-3) 100%);
+  color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(42,77,143,.28);
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.42rem .7rem;cursor:pointer;color:var(--ink);
+  font-size:.95rem;line-height:1;
+}
+nav.primary-nav{margin-left:auto;}
+.primary-nav ul{display:flex;gap:.15rem;flex-wrap:wrap;}
+.primary-nav a{
+  display:block;padding:.5rem .7rem;border-radius:9px;font-size:.93rem;color:var(--ink-2);
+  font-weight:500;transition:background .2s,color .2s;
+}
+.primary-nav a:hover,.primary-nav a.is-active{background:#eaf1fb;color:var(--brand);}
+.header-cta{
+  background:var(--brand);color:#fff!important;padding:.5rem .95rem;border-radius:10px;
+  font-size:.9rem;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s;
+}
+.header-cta:hover{background:#1f3b73;transform:translateY(-1px);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(17,33,60,.94) 0%,rgba(42,77,143,.88) 55%,rgba(63,116,201,.82) 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle at 78% 18%,rgba(255,255,255,.16) 0 2px,transparent 3px),
+                   radial-gradient(circle at 30% 70%,rgba(255,255,255,.12) 0 2px,transparent 3px);
+  background-size:120px 120px,90px 90px;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+  padding:3.4rem 0 3.6rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .8rem;border-radius:99px;font-size:.8rem;letter-spacing:.06em;
+  margin-bottom:1rem;
+}
+.hero h1{color:#fff;margin-bottom:.55rem;}
+.hero h1 em{font-style:normal;color:#ffd9c2;}
+.hero-lead{font-size:1.02rem;color:rgba(255,255,255,.9);max-width:38em;margin-bottom:1.5rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:12px;padding:.72rem 1.35rem;font-weight:600;font-size:.95rem;
+  cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(201,98,43,.35);}
+.btn-primary:hover{background:#b0521f;transform:translateY(-2px);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff;transform:translateY(-2px);}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.9rem;}
+.hero-stats div{min-width:100px;}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;line-height:1.2;}
+.hero-stats span{font-size:.82rem;color:rgba(255,255,255,.78);}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:var(--radius);padding:1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%;}
+.hero-card figcaption{padding-top:.8rem;font-size:.88rem;color:rgba(255,255,255,.86);}
+.hero-card figcaption b{display:block;color:#fff;font-size:.95rem;margin-bottom:.15rem;}
+
+/* ---------- Sections ---------- */
+section{padding:3.2rem 0;}
+.section-head{max-width:52em;margin-bottom:1.9rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;font-weight:700;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-2);font-size:1rem;}
+.bg-white{background:#fff;}
+.bg-soft{background:var(--bg);}
+
+/* ---------- Grid cards ---------- */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c6d7f0;}
+.card h3{color:var(--ink);}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:0;}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:#eaf1fb;color:var(--brand);font-size:1.2rem;margin-bottom:.85rem;
+}
+.card-accent{background:linear-gradient(160deg,#fff 0%,#f0f6ff 100%);}
+
+/* ---------- Filter bar ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem;align-items:center;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:99px;font-size:.88rem;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand);}
+.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-wrap{margin-left:auto;display:flex;gap:.5rem;}
+.search-wrap input{
+  border:1px solid var(--line);border-radius:99px;padding:.45rem .95rem;font-size:.9rem;
+  min-width:180px;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--brand-3);}
+.filter-note{font-size:.85rem;color:var(--ink-3);margin:0 0 1rem;}
+.filter-note b{color:var(--accent);}
+
+/* ---------- Schedule list ---------- */
+.schedule-list{display:grid;gap:1.1rem;}
+.film{
+  display:grid;grid-template-columns:150px 1fr auto;gap:1.1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.film:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+.film img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%;background:#e8eef7;}
+.film-meta{font-size:.84rem;color:var(--brand-2);font-weight:600;letter-spacing:.03em;}
+.film h3{margin:.15rem 0 .3rem;font-size:1.08rem;}
+.film p{color:var(--ink-2);font-size:.92rem;margin:0;}
+.film-time{
+  font-weight:700;color:var(--brand);font-size:1.05rem;white-space:nowrap;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;
+}
+.film-time small{color:var(--ink-3);font-weight:500;font-size:.78rem;}
+.tag{
+  display:inline-block;background:var(--accent-soft);color:#94491c;
+  border-radius:6px;padding:.1rem .45rem;font-size:.75rem;font-weight:600;
+}
+.tag-soft{background:#eaf1fb;color:var(--brand);}
+
+/* ---------- Experience flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.15rem 1.15rem;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.15rem;
+  width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.92rem;
+  box-shadow:0 6px 14px rgba(42,77,143,.3);
+}
+.step h3{font-size:1rem;margin-bottom:.4rem;}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* ---------- Split feature ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.split-fig img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.check-list li{
+  position:relative;padding-left:1.7rem;margin-bottom:.6rem;color:var(--ink-2);font-size:.96rem;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);
+  background:#eaf1fb;width:1.25rem;height:1.25rem;border-radius:50%;
+  display:grid;place-items:center;font-size:.72rem;font-weight:700;
+}
+
+/* ---------- Reviews ---------- */
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.review:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.review-head{display:flex;align-items:center;gap:.7rem;}
+.avatar{
+  width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:0 0 auto;
+}
+.review-head b{font-size:.95rem;display:block;}
+.review-head span{font-size:.78rem;color:var(--ink-3);}
+.review p{font-size:.93rem;color:var(--ink-2);margin:0;}
+.review-foot{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.4rem;}
+.like-btn,.fav-btn,.copy-btn{
+  border:1px solid var(--line);background:#fff;border-radius:99px;
+  padding:.3rem .8rem;font-size:.83rem;cursor:pointer;color:var(--ink-2);
+  transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.like-btn:hover,.fav-btn:hover,.copy-btn:hover{border-color:var(--brand-3);color:var(--brand);}
+.like-btn.is-liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.fav-btn.is-fav{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* ---------- FAQ ---------- */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.15rem;font-size:.98rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f3f7fd;}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;line-height:1;transition:transform .25s;flex:0 0 auto;}
+.faq-item.is-open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;}
+.faq-a p{padding:0 1.15rem 1.1rem;color:var(--ink-2);font-size:.93rem;margin:0;}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:linear-gradient(120deg,#1d3a6b 0%,var(--brand) 45%,var(--brand-2) 100%);
+  color:#fff;border-radius:22px;padding:2.4rem;text-align:center;
+  box-shadow:0 20px 44px rgba(42,77,143,.28);
+}
+.cta-band h2{color:#fff;}
+.cta-band p{color:rgba(255,255,255,.88);max-width:42em;margin:0 auto 1.5rem;}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#16202b;color:#c8d3df;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+.site-footer a{color:#c8d3df;font-size:.9rem;}
+.site-footer a:hover{color:#fff;}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.83rem;color:#93a3b4;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* ---------- Floating UI ---------- */
+.to-top{
+  position:fixed;right:1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(42,77,143,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:#1f3b73;}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:99px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-card{max-width:520px;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .flow{grid-template-columns:repeat(2,1fr);row-gap:1.8rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  nav.primary-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(22,32,43,.12);
+    display:none;padding:.6rem 1.15rem 1rem;
+  }
+  nav.primary-nav.open{display:block;}
+  .primary-nav ul{flex-direction:column;gap:.2rem;}
+  .primary-nav a{padding:.6rem .7rem;}
+  .header-cta{display:none;}
+  section{padding:2.4rem 0;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .film{grid-template-columns:96px 1fr;grid-template-areas:"img info" "time time";gap:.8rem;}
+  .film img{grid-area:img;}
+  .film-info{grid-area:info;}
+  .film-time{grid-area:time;align-items:flex-start;flex-direction:row;gap:.8rem;}
+  .search-wrap{margin-left:0;width:100%;}
+  .search-wrap input{flex:1;min-width:0;}
+  .hero-stats{gap:1.1rem;}
+  .cta-band{padding:1.7rem 1.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#main" aria-label="all陆驿站观影 首页">
+      <span class="logo-mark" aria-hidden="true">陆</span>
+      all陆驿站观影
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 菜单</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">空间概览</a></li>
+        <li><a href="#schedule">今日排片</a></li>
+        <li><a href="#experience">观影体验</a></li>
+        <li><a href="#scene">主题场景</a></li>
+        <li><a href="#reviews">影迷口碑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="header-cta" href="#visit">预约到店</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">陆驿站主题观影空间 · 影迷停靠站</span>
+        <h1 id="hero-title">all陆驿站观影：<em>把一场电影，变成一次停靠</em></h1>
+        <p class="hero-lead">all陆驿站观影不是与传统影院抢占同一张票根，而是把陆驿站的态度放进一间可以放慢脚步的放映厅：选片讲究、座位宽松、声响克制、灯光温和。我们希望每一次购票都是一次短暂停靠，看完片子，还能留下来和同好聊到意犹未尽。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#schedule">查看本周排片</a>
+          <a class="btn btn-ghost" href="#experience">了解观影体验</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>36</b><span>周常放映场次</span></div>
+          <div><b>4</b><span>主题影厅</span></div>
+          <div><b>2.4万</b><span>累计到站影迷</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://picsum.photos/seed/luyizhan-cinema-01/900/560" alt="陆驿站主题观影空间中柔光下的放映厅与整齐座椅，呈现陆驿站观影的安静氛围" loading="eager" width="900" height="560">
+        <figcaption>
+          <b>三号停靠厅 · 落日时段</b>
+          陆驿站主题观影空间采用可调节暖光与宽间距座椅，放映前十五分钟开放入场静候。
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="bg-white" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About the station</span>
+        <h2 id="about-title">陆驿站观影是什么，为什么值得专程来一趟</h2>
+        <p>陆驿站观影的出发点很简单：看电影不该只有买票、进场、散场三个动作。我们把陆驿站这个关键词拆成了空间、选片、交流三件事来认真处理，于是有了这样一个既能安静看片、也愿意让人留下来说话的观影据点。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card card-accent">
+          <div class="icon" aria-hidden="true">◐</div>
+          <h3>克制的放映环境</h3>
+          <p>四间主题影厅全部按观影动线重新排布，银幕高度、座椅倾角、通道宽度都以长时间观看为基准设置。陆驿站观影厅内不使用刺眼的辅助光源，映前十分钟只保留地面导引灯，让眼睛自然适应暗场。</p>
+        </article>
+        <article class="card card-accent">
+          <div class="icon" aria-hidden="true">♪</div>
+          <h3>不为热闹而堆的声响</h3>
+          <p>我们更在意听得清台词，而不是把低频推得很满。陆驿站主题观影空间的分区音箱经过逐厅校准，对白清晰度优先于冲击力表现，长时间观影后耳部负担更轻。</p>
+        </article>
+        <article class="card card-accent">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>选片有立场</h3>
+          <p>每周固定设置修复单元、新导演单元与长片重映单元，陆驿站观影的片单不追新但追真。每部影片配一段不超过四行的手写引荐，交给真正看过它的人来说。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">☕</div>
+          <h3>映前咖啡与映后茶</h3>
+          <p>候场区提供当日手冲与热茶，凭票可换一份。不少影迷把映前二十分钟当成固定日程，在陆驿站观影的候场区翻翻本期片单手册，再进厅。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✎</div>
+          <h3>影迷笔记墙</h3>
+          <p>散场后可以领取一张小卡片写下观后短句，贴上笔记墙。陆驿站主题观影空间每周末会挑选部分笔记整理成册，成为下一期片单的推荐来源。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>不打扰的小规则</h3>
+          <p>陆驿站观影空间全程不设中场广告、不卖爆米花式高噪零食，手机信号在厅内衰减良好。规则不多，但都被认真执行，这也是影迷愿意反复回来的理由。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" aria-labelledby="schedule-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Weekly schedule</span>
+        <h2 id="schedule-title">本周陆驿站观影排片与场次安排</h2>
+        <p>片单按单元分类，可按标签筛选或输入片名、单元名快速查找。排片更新时间为每周一上午十点，陆驿站观影的场次均保留三成现场余票，供临时到站的影迷选择。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip is-active" data-filter="all" type="button">全部场次</button>
+        <button class="chip" data-filter="修复" type="button">修复重映</button>
+        <button class="chip" data-filter="新导演" type="button">新导演</button>
+        <button class="chip" data-filter="长片" type="button">长片专场</button>
+        <button class="chip" data-filter="纪录" type="button">纪录影像</button>
+        <div class="search-wrap">
+          <label class="skip" for="filmSearch">搜索影片</label>
+          <input id="filmSearch" type="search" placeholder="搜索片名或单元" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前显示 <b>5</b> 个场次，陆驿站观影本周共 5 个精选单元。</p>
+
+      <div class="schedule-list" id="scheduleList">
+        <article class="film" data-cat="修复">
+          <img src="https://picsum.photos/seed/luyizhan-film-01/300/400" alt="修复重映单元的旧胶片质感海报，陆驿站观影修复专场放映" loading="lazy" width="300" height="400">
+          <div class="film-info">
+            <span class="film-meta">修复重映 · 4K 扫描版</span>
+            <h3>《北岸信筒》</h3>
+            <p>一部关于写信与等候的北方小城故事，陆驿站观影修复单元本轮仅排两场。导演手稿影印件与原始分镜将在映前于候场区展出。</p>
+            <span class="tag">限量 32 席</span> <span class="tag tag-soft">映后有对谈</span>
+          </div>
+          <div class="film-time">
+            19:30
+            <small>一号停靠厅 · 118分钟</small>
+          </div>
+        </article>
+
+        <article class="film" data-cat="新导演">
+          <img src="https://picsum.photos/seed/luyizhan-film-02/300/400" alt="新导演单元影片海报，陆驿站观影青年导演首作放映" loading="lazy" width="300" height="400">
+          <div class="film-info">
+            <span class="film-meta">新导演首作 · 城市观察</span>
+            <h3>《十九点的环形路》</h3>
+            <p>新导演林雾的首部剧情长片，用三个夜间班次串起一座城市的通勤人群。陆驿站主题观影空间为此片加开一场夜间场，方便下班观众。</p>
+            <span class="tag tag-soft">导演到场</span>
+          </div>
+          <div class="film-time">
+            21:10
+            <small>二号停靠厅 · 96分钟</small>
+          </div>
+        </article>
+
+        <article class="film" data-cat="长片">
+          <img src="https://picsum.photos/seed/luyizhan-film-03/300/400" alt="长片专场海报，陆驿站观影四小时长片加简餐场" loading="lazy" width="300" height="400">
+          <div class="film-info">
+            <span class="film-meta">长片专场 · 含简餐间隔</span>
+            <h3>《四季河床》</h3>
+            <p>四小时十二分钟的田野长片，陆驿站观影特别设置了两次各十分钟的静默间隔，观众可自由起身活动，再回到同一张座位继续观看。</p>
+            <span class="tag">推荐提前到场</span>
+          </div>
+          <div class="film-time">
+            14:00
+            <small>一号停靠厅 · 252分钟</small>
+          </div>
+        </article>
+
+        <article class="film" data-cat="纪录">
+          <img src="https://picsum.photos/seed/luyizhan-film-04/300/400" alt="纪录影像单元海报，陆驿站观影手工艺纪录专场" loading="lazy" width="300" height="400">
+          <div class="film-info">
+            <span class="film-meta">纪录影像 · 手工艺系列</span>
+            <h3>《最后一把刨子》</h3>
+            <p>跟拍一位木作师傅的最后一个接单年。本场为陆驿站观影纪录片系列的第三期，映后邀请本地手艺人分享工具与记忆的关系。</p>
+            <span class="tag tag-soft">映后分享 30 分钟</span>
+          </div>
+          <div class="film-time">
+            16:30
+            <small>三号停靠厅 · 74分钟</small>
+          </div>
+        </article>
+
+        <article class="film" data-cat="修复">
+          <img src="https://picsum.photos/seed/luyizhan-film-05/300/400" alt="周末修复重映场海报，陆驿站观影银幕经典重看计划" loading="lazy" width="300" height="400">
+          <div class="film-info">
+            <span class="film-meta">修复重映 · 周末加映</span>
+            <h3>《雨巷来客》</h3>
+            <p>一部曾长期缺失完整音轨的老片，本轮以新修复版本回归。陆驿站观影为该场配备了双声道监听设备，方便影迷现场比对声轨细节。</p>
+            <span class="tag">仅周六场次</span>
+          </div>
+          <div class="film-time">
+            15:20
+            <small>二号停靠厅 · 108分钟</small>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="bg-white" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How a session works</span>
+        <h2 id="experience-title">一次完整的陆驿站观影流程</h2>
+        <p>从到站到离站，陆驿站观影把流程拆成四个自然段落，每个段落都留出了可以慢一点的时间。你可以完全按流程走，也可以只取其中一段。</p>
+      </div>
+
+      <div class="flow">
+        <article class="step">
+          <h3>到站与取票</h3>
+          <p>进门右手是陆驿站观影的取票与候场台，凭手机号或订单号取票，同时领取当日片单卡。候场台旁边有两张窄桌，适合一个人等人。</p>
+        </article>
+        <article class="step">
+          <h3>候场二十分钟</h3>
+          <p>陆驿站主题观影空间的候场区不播放片花，只放极低音量的环境音。手冲咖啡与热茶凭票取用，杯身印有当期单元名。</p>
+        </article>
+        <article class="step">
+          <h3>入场与静候</h3>
+          <p>映前十五分钟开门入场，陆驿站观影厅内的地面导引灯会提前点亮。落座后建议把手机调成静音，放映前会有一次极短提示音。</p>
+        </article>
+        <article class="step">
+          <h3>映后小留</h3>
+          <p>正片结束后不急着亮灯，保留一分半钟的片尾余韵。有意交流的影迷可以移步笔记墙，陆驿站观影每周日会安排一次自由对谈。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:2.4rem">
+        <figure class="split-fig">
+          <img src="https://picsum.photos/seed/luyizhan-cinema-02/900/620" alt="陆驿站观影候场区的手冲咖啡台与片单手册，暖木色台面上摆着当周放映卡" loading="lazy" width="900" height="620">
+        </figure>
+        <div>
+          <h3>候场区：陆驿站观影的第二放映场</h3>
+          <p>候场区承担了陆驿站观影最容易被忽略的功能——它让观影从推门那一刻就开始。我们在这里不放嘈杂的预告片，而是用手冲香气、纸本片单和几张可翻可写的桌面，把观众的状态从匆忙切换成沉静。</p>
+          <ul class="check-list">
+            <li>凭票可换一份当日手冲或热茶，续杯半价。</li>
+            <li>每期片单手册为纸质印刷，可带走，背面留白做观后笔记。</li>
+            <li>候场区设有寄存柜与雨具挂位，雨天到站更从容。</li>
+            <li>相邻两场之间保留十五分钟清场时间，不在通道挤压人群。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scene" aria-labelledby="scene-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Theme rooms</span>
+        <h2 id="scene-title">陆驿站主题观影空间里的四个厅</h2>
+        <p>四个厅各有分工，容量从十八席到六十四席不等。陆驿站观影在排片时会按影片气质分配厅位，尽量让片子的节奏和空间的气场彼此贴合。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>一号停靠厅 · 长片主场</h3>
+          <p>六十四席，银幕最大，座椅间距最宽。专为长片与修复重映准备，陆驿站观影最长的场次都在这里发生。厅内通道宽度经过实测，中途起身不打扰邻座。</p>
+        </article>
+        <article class="card">
+          <h3>二号停靠厅 · 新声场</h3>
+          <p>四十八席，座椅可小角度旋转，适合映后围坐交谈。新导演单元、青年作品首映与夜间场主要安排在此，陆驿站主题观影空间的很多讨论都从这里开始。</p>
+        </article>
+        <article class="card">
+          <h3>三号停靠厅 · 落日厅</h3>
+          <p>三十六席，入口朝向落地窗，映前能看到自然光渐暗。纪录影像与手工艺题材多在此放映，陆驿站观影的落日时段常被影迷提前预约一空。</p>
+        </article>
+        <article class="card">
+          <h3>四号停靠厅 · 小放映间</h3>
+          <p>十八席，最小的私密空间，用于试映、影迷自选片单和小范围选片会。陆驿站观影每月保留两个开放时段，由影迷投票选出放映内容。</p>
+        </article>
+      </div>
+
+      <div class="filter-bar" style="margin-top:2rem">
+        <span class="eyebrow" style="margin:0">现场图集</span>
+      </div>
+      <div class="grid grid-3">
+        <figure class="card" style="padding:.7rem">
+          <img src="https://picsum.photos/seed/luyizhan-cinema-03/700/460" alt="一号停靠厅长片专场放映中的银幕与宽间距座椅，陆驿站观影暗场效果" loading="lazy" width="700" height="460" style="border-radius:12px">
+          <figcaption style="font-size:.84rem;color:var(--ink-3);padding:.6rem .2rem 0">一号停靠厅 · 长片暗场与地面导引灯</figcaption>
+        </figure>
+        <figure class="card" style="padding:.7rem">
+          <img src="https://picsum.photos/seed/luyizhan-cinema-04/700/460" alt="陆驿站主题观影空间影迷笔记墙，贴满手写观后卡片" loading="lazy" width="700" height="460" style="border-radius:12px">
+          <figcaption style="font-size:.84rem;color:var(--ink-3);padding:.6rem .2rem 0">影迷笔记墙 · 陆驿站观影散场后的短句</figcaption>
+        </figure>
+        <figure class="card" style="padding:.7rem">
+          <img src="https://picsum.photos/seed/luyizhan-cinema-05/700/460" alt="三号停靠厅落日时刻的落地窗与座位，陆驿站观影映前暖光" loading="lazy" width="700" height="460" style="border-radius:12px">
+          <figcaption style="font-size:.84rem;color:var(--ink-3);padding:.6rem .2rem 0">三号落日厅 · 映前自然光渐暗</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="bg-white" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Voices from the station</span>
+        <h2 id="reviews-title">影迷怎么说：陆驿站观影的现场口碑</h2>
+        <p>以下短评来自到站影迷的观后笔记。可以点亮「有用」表示认同，也可以收藏喜欢的段落，把这份陆驿站观影的现场印象留给自己。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">周</div>
+            <div><b>周末通勤客</b><span>修复重映 · 一号停靠厅</span></div>
+          </div>
+          <p>第一次在陆驿站观影看修复版，最直观的感受是安静。厅里没有人走动，台词清楚到可以分辨呼吸声，散场时灯亮得很慢，情绪被留住了。</p>
+          <div class="review-foot">
+            <button class="like-btn" type="button" data-count="128">👍 有用 128</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">林</div>
+            <div><b>林雾的观众</b><span>新导演首作 · 二号停靠厅</span></div>
+          </div>
+          <p>陆驿站主题观影空间把新导演的场次放在能围坐的厅，映后大家没有急着走。导演讲了三十分钟，从夜班公交讲到调度表，比电影还长一点。</p>
+          <div class="review-foot">
+            <button class="like-btn" type="button" data-count="96">👍 有用 96</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">陈</div>
+            <div><b>长片爱好者</b><span>长片专场 · 一号停靠厅</span></div>
+          </div>
+          <p>四小时的长片最怕被切碎，陆驿站观影在中间安排两次静默间隔，出去喝口水再回来，座位还在原地。这个设计很贴心，整场下来没有疲惫感。</p>
+          <div class="review-foot">
+            <button class="like-btn" type="button" data-count="214">👍 有用 214</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">吴</div>
+            <div><b>手作人阿吴</b><span>纪录影像 · 三号停靠厅</span></div>
+          </div>
+          <p>作为木作从业者，看《最后一把刨子》时坐得很稳。陆驿站主题观影空间的座位间距让长时间低头看字幕也不累，映后分享的空气也友好。</p>
+          <div class="review-foot">
+            <button class="like-btn" type="button" data-count="74">👍 有用 74</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">苏</div>
+            <div><b>独自来看电影</b><span>落日时段 · 三号停靠厅</span></div>
+          </div>
+          <p>一个人来也不尴尬。候场区有一排单人窄桌，手冲换茶很方便。陆驿站观影给我的感觉更像一间有银幕的书店，散场还能翻会儿片单。</p>
+          <div class="review-foot">
+            <button class="like-btn" type="button" data-count="158">👍 有用 158</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">何</div>
+            <div><b>老片重看派</b><span>周末加映 · 二号停靠厅</span></div>
+          </div>
+          <p>《雨巷来客》的音轨修复让我重新认识了这部片子。陆驿站观影给这场准备了监听设备，映后还放着对比片段，是影迷会喜欢的细节。</p>
+          <div class="review-foot">
+            <button class="like-btn" type="button" data-count="61">👍 有用 61</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">关于陆驿站观影的常见问题</h2>
+        <p>到站前想知道的，基本都在这里。点击问题展开查看，若仍有疑问，可以在到站时直接问候场台的伙伴。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">陆驿站观影需要提前多久预约？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>热门单元建议提前三到五天预约，陆驿站观影每场保留三成现场余票，临时到站也有机会入场。长片专场与导演到场场次通常开票当天便接近满席。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">电影票可以改期或转让吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>陆驿站观影支持在开场前四小时改签同一周的其他场次，每张票限改一次。若改签无余座，可转让给同好，但需在候场台登记受让人信息，便于入场核对。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">影厅内可以带食物和饮料吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>带盖饮品与不散发强烈气味的点心可以带入，陆驿站主题观影空间不售卖爆米花等高噪零食。厅内禁止外带酒精饮品，候场区的茶饮请使用杯盖。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">带小孩或陪同观影有什么限制？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>陆驿站观影多数场次对儿童开放，但长片专场与夜间场建议十四岁以上观众参与。未满六岁儿童不单独占座，每张成人票可陪同一位。建议入场前阅读片单卡上的适龄提示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何参与影迷笔记墙与选片投票？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>任何到站影迷都可以领取笔记卡。陆驿站观影的选片投票在候场区设置实体票箱，每月最后一个周日开箱，得票最高的影片会进入次月的开放时段。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">团体包场与主题放映如何预约？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>四号小放映间可接受十二人以上的包场预约。陆驿站观影团队会协助确认片源与版权范围，包场需提前十个工作日提出申请，以便安排场地与会务。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="bg-white" aria-labelledby="visit-title">
+    <div class="container">
+      <div class="cta-band">
+        <h2 id="visit-title">下一班停靠，留一张座位给你</h2>
+        <p>把陆驿站观影加进你的周末计划：选一场想看的片子，提前到站换一杯手冲，进厅前看一眼这周的片单手册。散场后不急着走，笔记墙上也许有一句你想说的话。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="#schedule">查看本周排片</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制页面链接</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:2.2rem">
+        <article class="card">
+          <h3>到站时间</h3>
+          <p>周三至周日 13:00–22:30 开放，周一、周二为设备维护与选片日。陆驿站观影场次以片单为准，散场后候场区保留半小时。</p>
+        </article>
+        <article class="card">
+          <h3>到站路线</h3>
+          <p>轨道二号口出站后沿河岸步行约七分钟，看到暖橙色灯箱即到。陆驿站观影入口位于建筑西侧，雨天可从地下连廊进入。</p>
+        </article>
+        <article class="card">
+          <h3>预约方式</h3>
+          <p>可通过页面预约或候场台登记，留下姓名与场次即可。陆驿站观影会在开场前三小时发送一次提醒，如需改签请及时回覆。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>all陆驿站观影</h4>
+        <p style="font-size:.9rem;color:#a9b7c6">一间把电影当成停靠点的观影空间。陆驿站观影以选片、空间与交流为核心，为影迷保留可以慢慢看片的时段。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#about">空间概览</a></li>
+          <li><a href="#schedule">今日排片</a></li>
+          <li><a href="#experience">观影体验</a></li>
+          <li><a href="#scene">主题场景</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>到站信息</h4>
+        <ul>
+          <li>周三至周日 13:00–22:30</li>
+          <li>轨道二号口步行七分钟</li>
+          <li>候场台：取票 / 寄存 / 咨询</li>
+          <li><a href="#visit">预约到店</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 all陆驿站观影 · 陆驿站主题观影空间与影迷交流社区</span>
+      <span>内容更新：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ----- 移动端导航折叠 ----- */
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("primaryNav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "✕ 关闭" : "☰ 菜单";
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.tagName === "A" && window.innerWidth <= 768){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+      navToggle.textContent = "☰ 菜单";
+    }
+  });
+
+  /* ----- 导航高亮 ----- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".primary-nav a[href^='#']"));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+  function highlight(){
+    var y = window.scrollY + 120, current = null;
+    sections.forEach(function(s){
+      if(s.offsetTop <= y) current = s;
+    });
+    navLinks.forEach(function(a){
+      var isActive = current && a.getAttribute("href") === "#" + current.id;
+      a.classList.toggle("is-active", !!isActive);
+    });
+  }
+
+  /* ----- 排片筛选 + 搜索 ----- */
+  var chips = document.querySelectorAll(".chip[data-filter]");
+  var films = document.querySelectorAll("#scheduleList .film");
+  var searchInput = document.getElementById("filmSearch");
+  var note = document.getElementById("filterNote");
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var keyword = (searchInput.value || "").trim().toLowerCase();
+    var shown = 0;
+    films.forEach(function(f){
+      var cat = f.getAttribute("data-cat") || "";
+      var text = (f.textContent || "").toLowerCase();
+      var matchCat = (activeFilter === "all") || cat.indexOf(activeFilter) > -1;
+      var matchKw = !keyword || text.indexOf(keyword) > -1;
+      var visible = matchCat && matchKw;
+      f.style.display = visible ? "" : "none";
+      if(visible) shown++;
+    });
+    note.innerHTML = "当前显示 <b>" + shown + "</b> 个场次，陆驿站观影本周共 5 个精选单元。" +
+      (shown === 0 ? " 换个关键词或标签试试看。" : "");
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      chips.forEach(function(x){ x.classList.remove("is-active"); });
+      c.classList.add("is-active");
+      activeFilter = c.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener("input", applyFilter);
+
+  /* ----- 点赞 / 收藏 ----- */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var base = parseInt(btn.getAttribute("data-count"), 10);
+      var liked = btn.classList.toggle("is-liked");
+      btn.textContent = "👍 有用 " + (liked ? base + 1 : base);
+    });
+  });
+  document.querySelectorAll(".fav-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var on = btn.classList.toggle("is-fav");
+      btn.textContent = on ? "★ 已收藏" : "☆ 收藏";
+    });
+  });
+
+  /* ----- FAQ 展开折叠 ----- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.toggle("is-open");
+      q.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      a.style.maxHeight = isOpen ? a.scrollHeight + "px" : "0px";
+    });
+  });
+
+  /* ----- 复制链接 Toast ----- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  var copyBtn = document.getElementById("copyLink");
+  copyBtn.addEventListener("click", function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast("链接已复制，欢迎把这页分享给同好");
+      }, function(){
+        showToast("复制失败，请手动复制地址栏链接");
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("链接已复制，欢迎把这页分享给同好"); }
+      catch(err){ showToast("复制失败，请手动复制地址栏链接"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ----- 回到顶部 ----- */
+  var toTop = document.getElementById("toTop");
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ----- 滚动监听 ----- */
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      toTop.classList.toggle("show", window.scrollY > 520);
+      highlight();
+      ticking = false;
+    });
+  });
+  highlight();
+})();
+</script>
+</body>
+</html>
