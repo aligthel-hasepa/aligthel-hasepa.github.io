@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="完美诱受养成系统官方站：面向轻小说与互动叙事创作者的养成体系，涵盖角色塑造、互动剧情、成长节点与作者社群，助力作品人气稳步提升。">
+<title>完美诱受养成系统_互动叙事养成_角色塑造工具</title>
+<style>
+:root{
+  --brand:#5B3BD6;
+  --brand-2:#FF4D8D;
+  --brand-3:#12B8A6;
+  --ink:#1C1830;
+  --ink-2:#4B4566;
+  --line:#E3DEF5;
+  --bg:#F7F5FF;
+  --bg-2:#FFFFFF;
+  --warn:#F5A524;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(91,59,214,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.logo span{font-size:.72rem;display:block;color:var(--ink-2);letter-spacing:2px;font-weight:500;-webkit-text-fill-color:var(--ink-2)}
+.nav{margin-left:auto;display:flex;gap:.2rem;align-items:center}
+.nav a{
+  padding:.45rem .7rem;border-radius:10px;font-size:.92rem;color:var(--ink-2);
+  transition:.18s;white-space:nowrap;
+}
+.nav a:hover,.nav a.active{background:#EFEAFF;color:var(--brand);font-weight:600}
+.burger{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .6rem;font-size:1.05rem;color:var(--brand);
+}
+
+/* 英雄区 */
+.hero{
+  position:relative;overflow:hidden;
+  padding:3.4rem 1.2rem 3rem;
+  background:
+    radial-gradient(900px 420px at 12% 0%,rgba(91,59,214,.18),transparent 60%),
+    radial-gradient(760px 420px at 92% 18%,rgba(255,77,141,.16),transparent 62%),
+    linear-gradient(180deg,#FBF9FF,#F2EEFF);
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand);
+  font-size:.8rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;box-shadow:var(--shadow);
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--brand-2);display:block}
+h1{
+  font-size:clamp(1.9rem,4.2vw,3rem);
+  line-height:1.28;margin:1rem 0 .9rem;letter-spacing:.5px;
+}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand-2),var(--brand-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink-2);font-size:1.02rem;max-width:38em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:12px;
+  padding:.78rem 1.4rem;font-size:.96rem;font-weight:600;transition:.2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#7A5CFF);color:#fff;box-shadow:0 8px 22px rgba(91,59,214,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(91,59,214,.4)}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn-ghost:hover{background:#F3EFFF;transform:translateY(-2px)}
+.hero-art{
+  border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(40,20,100,.2);
+  border:1px solid #fff;
+}
+.hero-art img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+.stats{
+  max-width:1180px;margin:2.4rem auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;text-align:center;
+}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);letter-spacing:.5px}
+.stat span{font-size:.82rem;color:var(--ink-2)}
+
+/* 通用区块 */
+section{padding:3.4rem 1.2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{max-width:720px;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.kicker{color:var(--brand-3);font-weight:700;font-size:.82rem;letter-spacing:2px;display:block;margin-bottom:.4rem}
+.alt{background:var(--bg-2)}
+
+/* 新手指南 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#D6CCFF}
+.card .num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:#EFEAFF;color:var(--brand);font-weight:800;margin-bottom:.9rem;
+}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* 角色档案 */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;
+  font-size:.88rem;color:var(--ink-2);transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.profile{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.profile:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.profile .thumb{position:relative;overflow:hidden;background:#EFEAFF}
+.profile .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.profile:hover .thumb img{transform:scale(1.06)}
+.profile .tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(28,24,48,.78);color:#fff;
+  font-size:.72rem;padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.pbody{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.pbody h3{margin:0 0 .4rem;font-size:1.06rem}
+.pbody p{margin:0;color:var(--ink-2);font-size:.9rem;flex:1}
+.pmeta{
+  display:flex;align-items:center;gap:.6rem;margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line);
+  font-size:.85rem;color:var(--ink-2);
+}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;background:#F5F2FF;color:var(--brand);
+  border:1px solid #E1D9FF;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:600;transition:.18s;
+}
+.act:hover{background:#E9E3FF}
+.act.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.act.fav.on{background:var(--warn);border-color:var(--warn);color:#3b2a05}
+.act:last-child{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* 搜索 */
+.searchbar{
+  display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.3rem;align-items:center;
+}
+.searchbar input{
+  flex:1;min-width:200px;padding:.72rem 1rem;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:.95rem;color:var(--ink);
+}
+.searchbar input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(91,59,214,.14)}
+.hint{font-size:.85rem;color:var(--ink-2)}
+
+/* 养成体系 */
+.system-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.sys{
+  background:linear-gradient(180deg,#fff,#FAF8FF);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.3rem;
+}
+.sys h3{margin:.6rem 0 .45rem;font-size:1.02rem}
+.sys .icon{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;
+  background:linear-gradient(135deg,#EFEAFF,#FFE9F2);
+}
+.sys p{margin:0;color:var(--ink-2);font-size:.9rem}
+
+/* 进度条 */
+.level-list{display:grid;gap:.9rem;margin-top:1.6rem}
+.level{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+}
+.level-top{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.5rem}
+.bar{height:8px;border-radius:999px;background:#EFEAFF;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0;transition:width 1.2s ease}
+.level small{display:block;margin-top:.4rem;color:var(--ink-2);font-weight:400;font-size:.82rem}
+
+/* 资讯 */
+.news{display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem}
+.news-main{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+}
+.news-main img{aspect-ratio:16/9;object-fit:cover}
+.news-body{padding:1.4rem 1.5rem 1.6rem}
+.news-body h3{margin:.6rem 0 .7rem;font-size:1.24rem}
+.news-body p{color:var(--ink-2);margin:0 0 1rem}
+.news-list{display:grid;gap:.9rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;
+  display:flex;gap:.9rem;align-items:flex-start;transition:.2s;
+}
+.news-item:hover{border-color:var(--brand);transform:translateX(4px)}
+.news-item .dot{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#EFEAFF;color:var(--brand);
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;
+}
+.news-item h4{margin:0 0 .25rem;font-size:.98rem}
+.news-item p{margin:0;font-size:.86rem;color:var(--ink-2)}
+
+/* 评论区 */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.comment-box h3{margin:0 0 1rem;font-size:1.05rem}
+.cplist{display:grid;gap:.9rem;margin-top:1rem}
+.cp{
+  display:flex;gap:.8rem;padding:.9rem;border:1px solid var(--line);border-radius:12px;background:#FCFBFF;
+}
+.avatar{
+  width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:.85rem;
+}
+.cp .name{font-weight:600;font-size:.9rem}
+.cp .txt{font-size:.9rem;color:var(--ink-2);margin:.2rem 0 .4rem}
+.cp .tools{display:flex;gap:.6rem;font-size:.8rem;color:var(--brand)}
+.cp .tools button{background:none;border:none;color:var(--brand);padding:0;font-size:.8rem;font-weight:600}
+.more-btn{margin-top:1rem;background:#F5F2FF;border:1px solid #E1D9FF;color:var(--brand);border-radius:10px;padding:.55rem 1rem;font-weight:600;font-size:.88rem}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;font-size:.98rem;font-weight:600;color:var(--ink);
+}
+.faq-q span{color:var(--brand);transition:transform .25s;flex:0 0 auto}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--ink-2);font-size:.92rem;
+}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#3A2596,#6B45F5 55%,#FF4D8D);
+  color:#fff;border-radius:24px;padding:2.4rem 2rem;text-align:center;margin:0 auto;max-width:1180px;
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.cta p{color:rgba(255,255,255,.86);margin:0 auto 1.5rem;max-width:44em}
+.cta .btn{background:#fff;color:var(--brand)}
+.cta .btn:hover{background:#F2EDFF}
+
+/* 页脚 */
+footer{background:#161226;color:#C6C0E0;padding:2.6rem 1.2rem 1.6rem;margin-top:3rem}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+footer li{font-size:.88rem}
+footer a:hover{color:#fff}
+.foot-bottom{
+  max-width:1180px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;color:#8E87AD;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 浮动 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;box-shadow:0 10px 24px rgba(91,59,214,.4);
+  opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:#4930B8;transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1C1830;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 模态 */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,14,40,.55);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:1.2rem;opacity:0;pointer-events:none;transition:.25s;z-index:70;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem 1.7rem;
+  transform:translateY(16px);transition:.28s;max-height:86vh;overflow:auto;
+}
+.modal-mask.show .modal{transform:none}
+.modal h3{margin:0 0 .8rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin:0 0 .8rem}
+.modal .close{float:right;background:#F5F2FF;border:none;border-radius:10px;width:32px;height:32px;color:var(--brand);font-size:1rem}
+.modal label{display:block;font-size:.86rem;font-weight:600;margin:.7rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;padding:.65rem .9rem;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:.92rem;
+}
+.modal textarea{min-height:88px;resize:vertical}
+.modal .row{display:flex;gap:.7rem;margin-top:1.1rem;justify-content:flex-end}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .system-grid{grid-template-columns:repeat(2,1fr)}
+  .news{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;
+    padding:.6rem .9rem 1rem;gap:.15rem;display:none;box-shadow:0 12px 24px rgba(30,20,60,.1);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem}
+  .hero{padding:2.4rem 1.1rem 2.4rem}
+  section{padding:2.6rem 1.1rem}
+  .grid3{grid-template-columns:1fr}
+  .system-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .foot-grid{grid-template-columns:1fr}
+  .cta{padding:1.8rem 1.2rem;border-radius:18px}
+  .news-body{padding:1.1rem 1.1rem 1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">完美诱受养成系统<span>PERFECT GROWTH</span></div>
+    <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#start" class="active">入门</a>
+      <a href="#system">养成体系</a>
+      <a href="#profiles">角色档案</a>
+      <a href="#news">动态</a>
+      <a href="#talk">评价</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 英雄区 -->
+  <section class="hero" id="start">
+    <div class="hero-inner">
+      <div>
+        <span class="badge"><i></i>2026 年度养成体系更新</span>
+        <h1>完美诱受养成系统：把心动瞬间<em>写进剧情骨架</em></h1>
+        <p>完美诱受养成系统是一套面向互动叙事与轻小说创作的角色养成方法。它用可量化的阶段节点、情绪曲线与互动对话模板，帮助作者把人物从初登场写到深入人心，让读者在每一次选择里都感受到角色的呼吸与迟疑。</p>
+        <div class="hero-actions">
+          <a href="#system" class="btn btn-primary">了解养成体系 →</a>
+          <a href="#profiles" class="btn btn-ghost">查看角色档案</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://picsum.photos/seed/perfectgrowth/960/720" alt="完美诱受养成系统的角色养成界面与剧情曲线示意" width="960" height="720" loading="eager">
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>128</b><span>可复用养成节点</span></div>
+      <div class="stat"><b>46</b><span>情绪曲线模板</span></div>
+      <div class="stat"><b>2.6万</b><span>创作者共同打磨</span></div>
+      <div class="stat"><b>92%</b><span>读者留存提升反馈</span></div>
+    </div>
+  </section>
+
+  <!-- 入门 -->
+  <section class="alt" id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">THREE STEPS</span>
+        <h2>三步上手完美诱受养成系统</h2>
+        <p>无论你是第一次尝试角色养成的写作者，还是已经连载多卷的老作者，都可以从下面三步开始，把人物成长拆解成可视、可调节的节点。</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>角色底稿</h3>
+          <p>先定义角色的核心矛盾与日常姿态，系统会依据性格标签生成初始成长树，包含脆弱点、执念与可被触发的柔软处，为后续的养成分支提供稳固的地基。</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>剧情锚点</h3>
+          <p>把关键场景设为锚点，让角色在每一次互动中留下微小变化。完美诱受养成系统会自动提示锚点密度，避免情绪过载或推进乏力。</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>节点回看</h3>
+          <p>通过成长曲线回看读者的选择分布，找到真正打动人心的那一段对话，并将其沉淀为可复用的模板，持续为后续章节供能。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 养成体系 -->
+  <section id="system">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">GROWTH ENGINE</span>
+        <h2>核心养成体系：四个模块协同运转</h2>
+        <p>完美诱受养成系统把复杂的人物弧光拆成四个互相牵制的模块。模块之间共享同一套情绪权重，因此你在任何一个环节做出的调整，都会自然传导到整条剧情线上。</p>
+      </div>
+      <div class="system-grid">
+        <article class="sys">
+          <div class="icon">🎭</div>
+          <h3>性格层</h3>
+          <p>记录角色的外在表现与内在动摇。系统推荐在关键场景保留一到两处破绽，让读者先于角色察觉情绪变化。</p>
+        </article>
+        <article class="sys">
+          <div class="icon">💬</div>
+          <h3>对话层</h3>
+          <p>提供多组节奏不同的对白模板，支持按亲密程度、冲突强度自动排序，帮助作者快速找到最贴合的回应语气。</p>
+        </article>
+        <article class="sys">
+          <div class="icon">🌡️</div>
+          <h3>情绪层</h3>
+          <p>以曲线方式呈现紧张、迟疑与安心的交替节奏，避免连续高能场景带来的阅读疲劳，也防止平淡段落下沉。</p>
+        </article>
+        <article class="sys">
+          <div class="icon">🧭</div>
+          <h3>分支层</h3>
+          <p>把读者的选择映射回角色成长树，让每一条支线都指向明确的性格结果，保证作品最终落点与开篇设定一致。</p>
+        </article>
+      </div>
+
+      <div class="level-list">
+        <div class="level">
+          <div class="level-top"><span>初见阶段 · 建立辨识度</span><span>完成度 86%</span></div>
+          <div class="bar"><i data-w="86"></i></div>
+          <small>重点是让角色在第一眼就被记住：一个习惯动作、一句口头禅，或一个刻意藏起来的弱点。</small>
+        </div>
+        <div class="level">
+          <div class="level-top"><span>磨合阶段 · 形成拉扯感</span><span>完成度 72%</span></div>
+          <div class="bar"><i data-w="72"></i></div>
+          <small>此阶段需要交替安排靠近与退让，让互动产生张力。系统建议每两章安排一次小规模误会与化解。</small>
+        </div>
+        <div class="level">
+          <div class="level-top"><span>转折阶段 · 情绪爆点</span><span>完成度 64%</span></div>
+          <div class="bar"><i data-w="64"></i></div>
+          <small>转折不必喧闹，一次沉默、一次犹豫同样可以成为支点。关键在于让前文积累的细节在此处被读者重新想起。</small>
+        </div>
+        <div class="level">
+          <div class="level-top"><span>沉淀阶段 · 关系定型</span><span>完成度 91%</span></div>
+          <div class="bar"><i data-w="91"></i></div>
+          <small>关系定型不是终点，而是新的日常起点。完美诱受养成系统会在此提示后续可拓展的日常支线与回望章节。</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 角色档案 -->
+  <section class="alt" id="profiles">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PROFILES</span>
+        <h2>角色档案库：可筛选的养成样本</h2>
+        <p>下面这些档案来自 Perfect Growth 养成系统中的公开样本。你可以按类型筛选，或用关键词检索，点击“心动”与“收藏”会即时记录你的偏好。</p>
+      </div>
+
+      <div class="searchbar">
+        <input type="search" id="search" placeholder="搜索角色名称、性格标签或代表场景…" aria-label="搜索角色档案">
+        <span class="hint" id="hint">共 6 份档案</span>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="角色类型筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="校园">校园</button>
+        <button class="chip" data-filter="悬疑">悬疑</button>
+        <button class="chip" data-filter="奇幻">奇幻</button>
+        <button class="chip" data-filter="都市">都市</button>
+      </div>
+
+      <div class="profiles" id="profiles-grid"></div>
+    </div>
+  </section>
+
+  <!-- 动态 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">NEWS &amp; INSIGHT</span>
+        <h2>作品动态与养成观察</h2>
+        <p>来自 Perfect Growth 创作者社群的连载消息、版本更新与方法讨论，帮助你把握完美诱受养成系统近期最受关注的变化。</p>
+      </div>
+      <div class="news">
+        <article class="news-main">
+          <img src="https://picsum.photos/seed/perfectgrowth-news/960/540" alt="创作者分享完美诱受养成系统的剧情锚点设计手稿" width="960" height="540" loading="lazy">
+          <div class="news-body">
+            <span class="badge"><i></i>版本聚焦</span>
+            <h3>3.4 版本上线：锚点密度提示与对话节奏推荐</h3>
+            <p>本次更新让养成系统在章节预览界面直接标出情绪过载区段，并给出可调整的建议区间。创作者可以按提示缩短连续高能段落，或把一段迟疑拆成两次开口，让角色的心理变化更清晰可见。</p>
+            <p>同时上线的还有对话节奏推荐功能：系统会根据前后文的关系阶段，列出三种可选语气，并标注各自适合的读者偏好。对于长线连载作品，这一功能尤其有助于保持人物声音的一致性。</p>
+            <button class="act" id="copyLink">🔗 复制本页链接</button>
+          </div>
+        </article>
+        <div class="news-list">
+          <a class="news-item" href="#profiles">
+            <div class="dot">01</div>
+            <div>
+              <h4>校园线角色档案完成度提升至 88%</h4>
+              <p>六位新角色的初见阶段模板已公开，包含关键的辨识度动作与对白样本。</p>
+            </div>
+          </a>
+          <a class="news-item" href="#system">
+            <div class="dot">02</div>
+            <div>
+              <h4>情绪曲线模板库新增 12 组日常节奏</h4>
+              <p>适合长篇连载的平缓段落设计，帮助作者在高压剧情之间留出呼吸空间。</p>
+            </div>
+          </a>
+          <a class="news-item" href="#faq">
+            <div class="dot">03</div>
+            <div>
+              <h4>社群问答：如何处理角色的“不完美”</h4>
+              <p>编辑团队整理了高频问题，从脆弱点设置到转折铺垫，给出可操作的参考意见。</p>
+            </div>
+          </a>
+          <a class="news-item" href="#talk">
+            <div class="dot">04</div>
+            <div>
+              <h4>读者反馈：留存提升集中在磨合阶段</h4>
+              <p>数据显示，合理的靠近与退让交替，是让读者持续追更的关键节点之一。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论 -->
+  <section class="alt" id="talk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">VOICES</span>
+        <h2>创作者与读者怎么说</h2>
+        <p>他们用完美诱受养成系统完成了从设定到连载的全过程，也在社群里留下了真实的使用感受。</p>
+      </div>
+      <div class="comment-box">
+        <h3>近期评价</h3>
+        <p class="hint">点击“展开更多”可查看更多条评价，页面会即时加载。</p>
+        <div class="cplist" id="cplist"></div>
+        <button class="more-btn" id="moreCp">展开更多</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于完美诱受养成系统的入门、使用与版权，这里有最常见的疑问与解答。</p>
+      </div>
+      <div class="faq" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">新手需要多久才能掌握完美诱受养成系统？<span>+</span></button>
+          <div class="faq-a">从建立第一份角色底稿到完成一段完整的磨合阶段，多数创作者需要两到三周。系统内置的三步引导会把复杂流程拆成每日可完成的小任务，因此不必一次性掌握全部节点。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">养成节点会不会限制创作自由？<span>+</span></button>
+          <div class="faq-a">不会。节点更像路标而不是轨道。所有推荐都可以手动替换或忽略，系统只负责把情绪密度与关系阶段可视化，最终决定故事走向的始终是作者本人。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">角色档案可以导出并用于商业连载吗？<span>+</span></button>
+          <div class="faq-a">可以。公开样本以参考用途提供，你在此基础上完成的作品著作权归作者所有。建议在正式发布前自行核对人物设定与既有作品的重合度。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">为什么需要定期回看成长曲线？<span>+</span></button>
+          <div class="faq-a">长线连载容易在中段出现节奏松散。回看曲线能帮助你发现连续平淡或连续高能的区段，并在修订时以最小的改动恢复整体的呼吸感。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">如何加入创作者社群？<span>+</span></button>
+          <div class="faq-a">点击页面底部的社群入口提交一份简短的创作说明即可。我们会在三个工作日内回复，并开放对应的模板库与讨论区。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="alt" aria-label="加入养成计划">
+    <div class="cta">
+      <h2>开始你的第一份角色养成计划</h2>
+      <p>用完美诱受养成系统梳理人物弧光，把每一次心动写成经得起回望的章节。现在加入，即可获取全部节点模板与情绪曲线示例。</p>
+      <button class="btn" id="joinBtn">提交投稿意向</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>完美诱受养成系统</h4>
+      <p style="font-size:.88rem;margin:0 0 .6rem">专注于互动叙事与角色成长的养成体系，服务轻小说作者、剧本创作者与内容团队。</p>
+      <p style="font-size:.82rem;color:#8E87AD;margin:0">更新日期：2026 年 12 月 3 日</p>
+    </div>
+    <div>
+      <h4>体系导航</h4>
+      <ul>
+        <li><a href="#start">入门三步</a></li>
+        <li><a href="#system">核心养成体系</a></li>
+        <li><a href="#profiles">角色档案库</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>内容支持</h4>
+      <ul>
+        <li><a href="#news">版本动态</a></li>
+        <li><a href="#talk">社群评价</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>参与方式</h4>
+      <ul>
+        <li><button class="act" id="footShare" style="display:inline-flex">分享页面</button></li>
+        <li><button class="act" id="footReport" style="display:inline-flex">反馈问题</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 完美诱受养成系统 · 保留所有权利</span>
+    <span>本页内容为人物养成方法说明与示例样本</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">投稿意向</h3>
+    <p id="modalDesc">填写简要信息后，编辑团队会与您联系并开放对应模板库。</p>
+    <form id="modalForm">
+      <label for="mName">创作者名称</label>
+      <input id="mName" type="text" placeholder="请输入名称" required>
+      <label for="mMail">联系邮箱</label>
+      <input id="mMail" type="email" placeholder="name@example.com" required>
+      <label for="mNote">作品方向简述</label>
+      <textarea id="mNote" placeholder="例如：校园线长篇连载，主角为慢热型性格"></textarea>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="modalCancel">取消</button>
+        <button type="submit" class="btn btn-primary">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"完美诱受养成系统",
+  "url":"https://example.com/perfect-growth",
+  "description":"完美诱受养成系统是面向互动叙事与轻小说创作者的养成体系，涵盖角色塑造、互动剧情、成长节点与作者社群。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"完美诱受养成系统",
+    "slogan":"把心动瞬间写进剧情骨架"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 角色数据 */
+  var profiles = [
+    {name:'林知遥', tag:'校园', img:'perfectgrowth-p1', desc:'转学生，习惯把情绪藏在课本边角的小字里。代表场景：雨天走廊的第一次搭话。', likes:128, seed:1},
+    {name:'苏晏清', tag:'悬疑', img:'perfectgrowth-p2', desc:'旧书店管理员，说话总是慢半拍。代表场景：闭馆后灯光下的那一次试探。', likes:96, seed:1},
+    {name:'叶望舒', tag:'奇幻', img:'perfectgrowth-p3', desc:'守夜人学徒，面对危险时反而异常安静。代表场景：城墙上被风吹散的第一句话。', likes:74, seed:0},
+    {name:'沈叙白', tag:'都市', img:'perfectgrowth-p4', desc:'深夜电台主播，用声音替别人整理情绪。代表场景：凌晨两点的一通连线。', likes:152, seed:1},
+    {name:'温晚', tag:'校园', img:'perfectgrowth-p5', desc:'天台常客，随身带着一罐薄荷糖。代表场景：考试前夜的天台长谈。', likes:88, seed:1},
+    {name:'顾祁', tag:'奇幻', img:'perfectgrowth-p6', desc:'古籍修复师，能读懂残页里未说出口的话。代表场景：修书台前的沉默对视。', likes:63, seed:0}
+  ];
+
+  var grid = document.getElementById('profiles-grid');
+  var hint = document.getElementById('hint');
+  var searchInput = document.getElementById('search');
+  var currentFilter = 'all';
+  var favSet = {};
+
+  function render(){
+    var q = searchInput.value.trim().toLowerCase();
+    var list = profiles.filter(function(p){
+      var okTag = (currentFilter === 'all') || (p.tag === currentFilter);
+      var okQ = !q || p.name.toLowerCase().indexOf(q) > -1 || p.tag.indexOf(q) > -1 || p.desc.toLowerCase().indexOf(q) > -1;
+      return okTag && okQ;
+    });
+
+    hint.textContent = '共 ' + list.length + ' 份档案';
+
+    if(list.length === 0){
+      grid.innerHTML = '<div class="empty">没有找到匹配的档案，试试更换关键词或类型筛选。</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function(p, i){
+      var idx = profiles.indexOf(p);
+      var liked = p.seed === 1;
+      var faved = !!favSet[idx];
+      return '<article class="profile" data-idx="'+idx+'">'+
+        '<div class="thumb"><span class="tag">'+p.tag+'</span>'+
+        '<img src="https://picsum.photos/seed/'+p.img+'/640/400" alt="完美诱受养成系统角色档案：'+p.name+'的养成样本与代表场景" width="640" height="400" loading="lazy"></div>'+
+        '<div class="pbody">'+
+        '<h3>'+p.name+'</h3>'+
+        '<p>'+p.desc+'</p>'+
+        '<div class="pmeta">'+
+        '<button class="act like'+(liked?' on':'')+'" data-idx="'+idx+'" aria-pressed="'+(liked?'true':'false')+'">♥ <span>'+p.likes+'</span></button>'+
+        '<button class="act fav'+(faved?' on':'')+'" data-idx="'+idx+'" aria-pressed="'+(faved?'true':'false')+'">★ '+(faved?'已收藏':'收藏')+'</button>'+
+        '</div></div></article>';
+    }).join('');
+
+    grid.querySelectorAll('.like').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var i = +btn.dataset.idx;
+        var p = profiles[i];
+        var span = btn.querySelector('span');
+        var num = parseInt(span.textContent,10);
+        if(btn.classList.contains('on')){
+          btn.classList.remove('on');
+          p.likes = num - 1;
+          p.seed = 0;
+        } else {
+          btn.classList.add('on');
+          p.likes = num + 1;
+          p.seed = 1;
+        }
+        span.textContent = p.likes;
+        btn.setAttribute('aria-pressed', btn.classList.contains('on') ? 'true' : 'false');
+      });
+    });
+
+    grid.querySelectorAll('.fav').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var i = +btn.dataset.idx;
+        if(favSet[i]){
+          delete favSet[i];
+          btn.classList.remove('on');
+          btn.textContent = '★ 收藏';
+          btn.setAttribute('aria-pressed','false');
+          toast('已取消收藏「' + profiles[i].name + '」');
+        } else {
+          favSet[i] = true;
+          btn.classList.add('on');
+          btn.textContent = '★ 已收藏';
+          btn.setAttribute('aria-pressed','true');
+          toast('已收藏「' + profiles[i].name + '」');
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      render();
+    });
+  });
+
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim().length > 0 && searchInput.value.trim().length < 2){
+      hint.textContent = '请输入更完整的关键词以精确筛选';
+    }
+    render();
+  });
+
+  render();
+
+  /* 进度条动画 */
+  var bars = document.querySelectorAll('.bar i');
+  var barIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var w = e.target.dataset.w || 0;
+        e.target.style.width = w + '%';
+        barIO.unobserve(e.target);
+      }
+    });
+  }, {threshold:.4});
+  bars.forEach(function(b){ barIO.observe(b); });
+
+  /* 评论区 */
+  var allComments = [
+    {n:'青禾', a:'青', t:'用节点的方式整理角色情绪真的省心，磨合阶段不再凭感觉改稿。', l:32},
+    {n:'夜航船', a:'夜', t:'最喜欢对话层，同一个场景给出三种语气，挑起来很快。', l:21},
+    {n:'浮生未歇', a:'浮', t:'转折阶段的提醒帮我避免了连续两章高能导致的疲劳感。', l:18},
+    {n:'长夏', a:'长', t:'读者确实更愿意追更了，尤其是主角迟疑的那几段，评论明显变多。', l:27},
+    {n:'橘皮糖', a:'橘', t:'角色档案库的样本很好用，能直接看出初见阶段该埋哪些细节。', l:15},
+    {n:'白露', a:'白', t:'情绪曲线让我第一次意识到平淡段落也需要设计，收获很大。', l:11}
+  ];
+  var cpList = document.getElementById('cplist');
+  var shown = 0;
+  function renderComments(n){
+    var slice = allComments.slice(0, n);
+    cpList.innerHTML = slice.map(function(c){
+      return '<div class="cp"><div class="avatar">'+c.a+'</div><div style="flex:1">'+
+        '<div class="name">'+c.n+'</div><div class="txt">'+c.t+'</div>'+
+        '<div class="tools"><button data-l="'+c.l+'">👍 <span>'+c.l+'</span></button></div>'+
+      '</div></div>';
+    }).join('');
+    cpList.querySelectorAll('.tools button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var s = b.querySelector('span');
+        if(b.classList.contains('on')){ b.classList.remove('on'); s.textContent = parseInt(s.textContent,10) - 1; }
+        else { b.classList.add('on'); s.textContent = parseInt(s.textContent,10) + 1; }
+        b.style.color = b.classList.contains('on') ? '#FF4D8D' : '';
+      });
+    });
+  }
+  shown = 3;
+  renderComments(shown);
+  document.getElementById('moreCp').addEventListener('click', function(){
+    if(shown >= allComments.length){
+      shown = 3;
+      renderComments(shown);
+      this.textContent = '展开更多';
+      return;
+    }
+    shown = Math.min(shown + 3, allComments.length);
+    renderComments(shown);
+    if(shown >= allComments.length) this.textContent = '收起评价';
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.faq-q').addEventListener('click', function(){
+      item.classList.toggle('open');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制到剪贴板'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('当前环境不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  document.getElementById('footShare').addEventListener('click', function(){
+    toast('已生成分享提示：将本页分享给正在写故事的朋友');
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalForm = document.getElementById('modalForm');
+
+  function openModal(title, desc){
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    mask.classList.add('show');
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    openModal('投稿意向', '填写简要信息后，编辑团队会与您联系并开放对应模板库。');
+  });
+  document.getElementById('footReport').addEventListener('click', function(){
+    openModal('反馈问题', '如发现页面内容、链接或表述问题，请填写联系方式，我们会尽快核实处理。');
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  modalForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    modalForm.reset();
+    toast('已收到您的提交，感谢参与');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['start','system','profiles','news','talk','faq'];
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var secIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        navLinks.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) secIO.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
